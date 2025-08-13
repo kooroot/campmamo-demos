@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --card: #f9fafb;
+  --table: #ffffff;
+  --border: #e5e7eb;
 }
 
 @theme inline {
@@ -16,11 +19,39 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    /* Ensure system-dark also updates surfaces and borders */
+    --card: #111827;
+    --table: #0f172a;
+    --border: #334155;
   }
+}
+
+/* Explicit theme override via data-theme on <html> */
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #111827;
+  --card: #f9fafb;
+  --table: #ffffff;
+  --border: #e5e7eb;
+}
+[data-theme="dark"] {
+  --background: #0b0f19;
+  --foreground: #e5e7eb;
+  --card: #111827;
+  --table: #0f172a;
+  --border: #334155;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Ensure system mode also affects surfaces when explicit theme not set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body {
+    background: var(--background);
+    color: var(--foreground);
+  }
 }

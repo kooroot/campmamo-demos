@@ -2,6 +2,7 @@
 
 import AuthDisplay from './components/AuthDisplay';
 import SpeedTestView from './components/SpeedTestView';
+import LeaderboardSection from './components/LeaderboardSection';
 import './styles.css';
 
 export default function SpeedTestPage() {
@@ -14,6 +15,7 @@ export default function SpeedTestPage() {
 
       <main>
         <SpeedTestView />
+        <LeaderboardSection />
       </main>
 
       <footer className="page-footer">

@@ -77,6 +77,17 @@ export const initDB = async () => {
     )
   `);
 
+  // Helpful indexes for leaderboard and map queries
+  await db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_speed_tests_timestamp ON speed_tests(timestamp);
+  `);
+  await db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_speed_tests_location ON speed_tests(location);
+  `);
+  await db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_speed_tests_lat_lon ON speed_tests(latitude, longitude);
+  `);
+
   return db;
 };
 
