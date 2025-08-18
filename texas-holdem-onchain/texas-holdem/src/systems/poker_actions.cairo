@@ -1,5 +1,4 @@
 use texas_holdem::models::*;
-use starknet::{ContractAddress};
 
 // Interface for Texas Hold'em game actions
 #[starknet::interface]
@@ -50,8 +49,7 @@ pub trait IPokerActions<T> {
 pub mod poker_actions {
     use super::IPokerActions;
     use texas_holdem::models::{
-        Player, Table, Hand, CommunityCards, PlayerStats, HoleCards, SidePot,
-        BettingAction, HandRank, Card, Suit
+        Player, Table, Hand, CommunityCards, HoleCards
     };
     use starknet::{ContractAddress, get_caller_address, get_block_timestamp};
     use core::pedersen::pedersen;
@@ -301,7 +299,7 @@ pub mod poker_actions {
             world.write_model(@hand);
             
             // Post blinds
-            self.post_blinds(table_id, hand_number, dealer_seat, table.small_blind, table.big_blind);
+            self.post_blinds(table_id, dealer_seat, table.small_blind, table.big_blind);
             
             table.game_started = true;
             world.write_model(@table);
@@ -604,7 +602,7 @@ pub mod poker_actions {
             assert(hand.community_cards_revealed == 0, 'Flop already revealed');
             
             // Generate flop cards (should use proper randomness)
-            let seed = pedersen(hand.deck_seed, 'flop');
+            let _seed = pedersen(hand.deck_seed, 'flop');
             
             let community_cards = CommunityCards {
                 table_id,
@@ -636,7 +634,7 @@ pub mod poker_actions {
             assert(hand.community_cards_revealed == 3, 'Flop not revealed');
             
             // Generate turn card
-            let seed = pedersen(hand.deck_seed, 'turn');
+            let _seed = pedersen(hand.deck_seed, 'turn');
             
             let mut community_cards: CommunityCards = world.read_model((table_id, hand.hand_number));
             community_cards.turn_suit = 3; // Simplified for now
@@ -657,7 +655,7 @@ pub mod poker_actions {
             assert(hand.community_cards_revealed == 4, 'Turn not revealed');
             
             // Generate river card
-            let seed = pedersen(hand.deck_seed, 'river');
+            let _seed = pedersen(hand.deck_seed, 'river');
             
             let mut community_cards: CommunityCards = world.read_model((table_id, hand.hand_number));
             community_cards.river_suit = 0; // Simplified for now
@@ -743,7 +741,6 @@ pub mod poker_actions {
         fn post_blinds(
             ref self: ContractState,
             table_id: u256,
-            hand_number: u64,
             dealer_seat: u8,
             small_blind: u256,
             big_blind: u256
