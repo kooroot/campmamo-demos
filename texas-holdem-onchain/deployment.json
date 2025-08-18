@@ -1,0 +1,5 @@
+{
+  "world": "0x047d8818083ce65727ab2cb8f2ee8ad740e914ebb5779a84042f61248d279ea0",
+  "rpc": "http://localhost:5050",
+  "torii": "http://localhost:8080"
+}
